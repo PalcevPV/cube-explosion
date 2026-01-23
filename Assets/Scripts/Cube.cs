@@ -14,9 +14,9 @@ public class Cube : MonoBehaviour
 
     public bool CanSplit()
     {
-        float _minChance = 0f;
-        float _maxChance = 100f;
+        float minChance = 0f;
+        float maxChance = 100f;
 
-        return UnityEngine.Random.Range(_minChance, _maxChance) < SplitterChance;
+        return UnityEngine.Random.Range(minChance, maxChance) < SplitterChance;
     }
 }
