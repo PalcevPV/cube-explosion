@@ -18,16 +18,13 @@ public class RaycastHandler : MonoBehaviour
     {
         Vector3 mousePosition = Input.mousePosition;
         Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-        Debug.DrawRay(ray.origin, ray.direction * 20, Color.red, 2f);
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
-            Cube cube = hit.collider.gameObject.GetComponent<Cube>();
-
-            if (cube != null)
+            if (hit.collider.gameObject.TryGetComponent(out Cube cube))
             {
                 cube.OnClicked();
             }
         }
     }
-}
+} 
