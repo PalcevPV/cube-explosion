@@ -6,7 +6,7 @@ public class CubeHandler : MonoBehaviour
 {
     [SerializeField] private CubeSpawner _cubeSpawner;
     [SerializeField] private CubeExplosion _cubeExplosion;
-    [SerializeField] private List<Cube> _cubes;
+    [SerializeField] private RaycastHandler _raycastHandler;
 
     private void Awake()
     {
@@ -16,44 +16,26 @@ public class CubeHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        foreach (var cube in _cubes)
-        {
-            cube.SplitRequest += TrySplit;
-        }
+        _raycastHandler.CubeClicked += TrySplit;
     }
 
     private void OnDisable()
     {
-        foreach (var cube in _cubes)
-        {
-            cube.SplitRequest -= TrySplit;
-        }
+        _raycastHandler.CubeClicked -= TrySplit;
     }
 
     private void TrySplit(Cube cube)
     {
+
         if (cube.CanSplit())
         {
             List<Cube> newCubes = _cubeSpawner.Split(cube, cube.SplitterChance);
             _cubeSpawner.SetColor(newCubes);
             _cubeExplosion.Explode(newCubes);
-
-            SubscribeCubes(newCubes);
         }
         else
         {
-            cube.SplitRequest -= TrySplit;
-            Destroy(cube.gameObject);
+            _cubeSpawner.DestroyCube(cube);
         }
-    }
-
-    private void SubscribeCubes(List<Cube> cubes)
-    {
-        foreach (var cube in cubes)
-        {
-            cube.SplitRequest += TrySplit;
-        }
-
-        _cubes.AddRange(cubes);
     }
 }

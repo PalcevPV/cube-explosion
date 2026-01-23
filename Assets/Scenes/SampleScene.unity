@@ -410,10 +410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cubeSpawner: {fileID: 512582679}
   _cubeExplosion: {fileID: 512582680}
-  _cubes:
-  - {fileID: 640848377}
-  - {fileID: 715255732}
-  - {fileID: 642099771}
+  _raycastHandler: {fileID: 1919963816}
 --- !u!4 &512582678
 Transform:
   m_ObjectHideFlags: 0
@@ -454,19 +451,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9aa73368b4f735f488eb61777e05df6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _explosionRadius: 50
-  _explosionForce: 30
---- !u!114 &640848377 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 913992172720791739, guid: ad4342a92cc5a8949a77a26f1a1c9de5, type: 3}
-  m_PrefabInstance: {fileID: 2816436621887783771}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30c4d9fa91e126a458d0eea42c8cf5a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  _explosionRadius: 500
+  _explosionForce: 300
 --- !u!1 &642099763
 GameObject:
   m_ObjectHideFlags: 0

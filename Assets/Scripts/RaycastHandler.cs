@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 
 public class RaycastHandler : MonoBehaviour
 {
     [SerializeField] private ClickInput _input;
+
+    public event Action<Cube> CubeClicked;
 
     private void OnEnable()
     {
@@ -23,7 +26,7 @@ public class RaycastHandler : MonoBehaviour
         {
             if (hit.collider.gameObject.TryGetComponent(out Cube cube))
             {
-                cube.OnClicked();
+                CubeClicked?.Invoke(cube);
             }
         }
     }

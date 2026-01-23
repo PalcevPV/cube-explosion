@@ -32,6 +32,11 @@ public class CubeSpawner : MonoBehaviour
         return newCubes;
     }
 
+    public void DestroyCube(Cube cube)
+    {
+        Destroy(cube.gameObject);
+    }
+
     public void SetColor(List<Cube> cubes)
     {
         foreach (Cube cube in cubes)

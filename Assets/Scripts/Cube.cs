@@ -4,18 +4,12 @@ using UnityEngine;
 public class Cube : MonoBehaviour
 {
     public float SplitterChance { get; private set; } = 100f;
-    public event Action<Cube> SplitRequest;
 
     public void Initialize(float currentSplitterChance)
     {
         float chanceSplitDivider = 2f;
 
         SplitterChance = currentSplitterChance / chanceSplitDivider;
-    }
-
-    public void OnClicked()
-    {
-        SplitRequest?.Invoke(this);
     }
 
     public bool CanSplit()
