@@ -7,6 +7,7 @@ public class CubeHandler : MonoBehaviour
     [SerializeField] private CubeSpawner _cubeSpawner;
     [SerializeField] private CubeExplosion _cubeExplosion;
     [SerializeField] private RaycastHandler _raycastHandler;
+    private List<Cube> _cubes = new List<Cube>();
 
     private void Awake()
     {
@@ -31,10 +32,15 @@ public class CubeHandler : MonoBehaviour
         {
             List<Cube> newCubes = _cubeSpawner.Split(cube, cube.SplitterChance);
             _cubeSpawner.SetColor(newCubes);
-            _cubeExplosion.Explode(newCubes);
+            _cubeExplosion.Explode(newCubes, cube.ExplosionRadius, cube.ExplosionForce);
+
+            _cubes.Remove(cube);
+            _cubes.AddRange(newCubes);
         }
         else
         {
+            _cubes.Remove(cube);
+            _cubeExplosion.Explode(_cubes, cube.ExplosionRadius, cube.ExplosionForce);
             _cubeSpawner.DestroyCube(cube);
         }
     }

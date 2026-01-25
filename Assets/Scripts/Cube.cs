@@ -1,15 +1,19 @@
-using System;
 using UnityEngine;
 
 public class Cube : MonoBehaviour
 {
     public float SplitterChance { get; private set; } = 100f;
+    public float ExplosionRadius { get; private set; } = 100f;
+    public float ExplosionForce { get; private set; } = 100f;
 
-    public void Initialize(float currentSplitterChance)
+    public void Initialize(float currentSplitterChance, float currentExplosionRadius, float currentExplosionForce)
     {
-        float chanceSplitDivider = 2f;
+        float divider = 2f;
+        float multiplier = 1.5f;
 
-        SplitterChance = currentSplitterChance / chanceSplitDivider;
+        SplitterChance = currentSplitterChance / divider;
+        ExplosionRadius = currentExplosionRadius * multiplier;
+        ExplosionForce = currentExplosionForce * multiplier;
     }
 
     public bool CanSplit()

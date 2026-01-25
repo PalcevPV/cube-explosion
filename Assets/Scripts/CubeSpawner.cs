@@ -22,12 +22,12 @@ public class CubeSpawner : MonoBehaviour
         {
             Cube newCube = Instantiate(_cubePrefab, cubePositon, Quaternion.identity);
             newCube.transform.localScale = cubeScale / _scaleDivider;
-            newCube.Initialize(splitterChance);
+            newCube.Initialize(splitterChance, cube.ExplosionRadius, cube.ExplosionForce);
 
             newCubes.Add(newCube);
         }
 
-        Destroy(cube.gameObject);
+        DestroyCube(cube);
 
         return newCubes;
     }
