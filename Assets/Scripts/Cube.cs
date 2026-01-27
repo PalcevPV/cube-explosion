@@ -3,7 +3,7 @@ using UnityEngine;
 public class Cube : MonoBehaviour
 {
     public float SplitterChance { get; private set; } = 100f;
-    public float ExplosionRadius { get; private set; } = 100f;
+    public float ExplosionRadius { get; private set; } = 1f;
     public float ExplosionForce { get; private set; } = 100f;
 
     public void Initialize(float currentSplitterChance, float currentExplosionRadius, float currentExplosionForce)
@@ -21,6 +21,6 @@ public class Cube : MonoBehaviour
         float minChance = 0f;
         float maxChance = 100f;
 
-        return UnityEngine.Random.Range(minChance, maxChance) < SplitterChance;
+        return Random.Range(minChance, maxChance) < SplitterChance;
     }
 }
